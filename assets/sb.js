@@ -2,8 +2,8 @@
 // ZUGANGSDATEN: Project URL und Publishable Key aus Supabase → Project Settings → API.
 // Beide sind öffentlich und dürfen im Code stehen; geschützt wird über die Zugriffsregeln (RLS).
 window.SB_CONFIG = {
-  url: "",  // z. B. "https://abcdefgh.supabase.co"
-  key: "",  // z. B. "sb_publishable_..."
+  url: "https://sbnlipedesqxpehxxxlq.supabase.co",
+  key: "sb_publishable_Jsy4nzvDG4GFls_mmWFewg_wFtHjWUk",
 };
 
 window.SB = (() => {

@@ -96,5 +96,9 @@ insert into public.vorher_nachher (vorher_url, nachher_url, text, sort) values
   ('assets/img/vorher-2.jpg?v=2', 'assets/img/nachher-2.jpg?v=2', 'Dunkel zu warmem Braun-Gold', 2),
   ('assets/img/vorher-3.jpg?v=2', 'assets/img/nachher-3.jpg?v=2', 'Blond zu kühlem Silber', 3);
 
+-- 4c) Rechte für die Daten-API (falls "Grant API access automatically" aus ist)
+grant select on public.galerie, public.vorher_nachher to anon, authenticated;
+grant insert, update, delete on public.galerie, public.vorher_nachher to authenticated;
+
 -- 5) Admin-E-Mail eintragen (anpassen!):
 -- insert into public.admins (email) values ('evren@beispiel.de');

@@ -71,7 +71,7 @@ $$(".photo[data-img]").forEach((el) => loadImg(el.dataset.img, (src) => {
 }));
 
 /* ---------- Vorher / Nachher ---------- */
-$$(".ba").forEach((ba) => {
+function initBA(ba) {
   const range = $("input", ba);
   const set = () => ba.style.setProperty("--pos", `${range.value}%`);
   range.addEventListener("input", set);
@@ -84,7 +84,41 @@ $$(".ba").forEach((ba) => {
       if (++loaded === 2) ba.classList.add("has-img");
     });
   });
-});
+}
+$$(".ba").forEach(initBA);
+
+// Paare aus der Verwaltung (Supabase) laden – sonst bleiben die fest eingebauten stehen
+(async () => {
+  const grid = $(".ba-grid");
+  if (!grid || !window.SB || !SB.ready()) return;
+  let rows;
+  try { rows = await SB.list("vorher_nachher"); } catch (e) { return; }
+  if (!Array.isArray(rows)) return;
+  const sec = $("#vorher-nachher");
+  if (!rows.length) {
+    sec.hidden = true;
+    $$('a[href="#vorher-nachher"]').forEach((a) => { a.hidden = true; });
+    return;
+  }
+  grid.innerHTML = "";
+  rows.forEach((r) => {
+    const fig = document.createElement("figure");
+    fig.className = "ba reveal in";
+    fig.dataset.before = SB.src(r.vorher_pfad, r.vorher_url);
+    fig.dataset.after = SB.src(r.nachher_pfad, r.nachher_url);
+    fig.innerHTML = '<div class="ba-img ba-after ph ph-blond"></div><div class="ba-img ba-before ph ph-dark"></div>' +
+      '<span class="ba-label ba-label-l">Vorher</span><span class="ba-label ba-label-r">Nachher</span>' +
+      '<div class="ba-handle" aria-hidden="true"></div><input type="range" min="0" max="100" value="50">';
+    $("input", fig).setAttribute("aria-label", "Vorher-Nachher-Vergleich: " + (r.text || "Ergebnis"));
+    if (r.text) {
+      const cap = document.createElement("figcaption");
+      cap.textContent = r.text;
+      fig.appendChild(cap);
+    }
+    grid.appendChild(fig);
+    initBA(fig);
+  });
+})();
 
 /* ---------- Öffnungszeiten: heute markieren + Live-Status ---------- */
 function berlinNow() {

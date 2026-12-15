@@ -89,22 +89,24 @@ window.SB = (() => {
     // --- Galerie ---
     publicUrl(pfad) { return C.url + "/storage/v1/object/public/" + BUCKET + "/" + pfad.split("/").map(encodeURIComponent).join("/"); },
     imageSrc(b) { return b.pfad ? this.publicUrl(b.pfad) : b.url; },
-    async list() {
-      return await req("/rest/v1/galerie?select=id,pfad,url,text,kategorie,sort&order=sort.asc,id.desc");
+    async list(table = "galerie") {
+      const cols = table === "galerie" ? "id,pfad,url,text,kategorie,sort" : "id,vorher_pfad,vorher_url,nachher_pfad,nachher_url,text,sort";
+      return await req("/rest/v1/" + table + "?select=" + cols + "&order=sort.asc,id.desc");
     },
-    async add(row) {
-      const r = await req("/rest/v1/galerie", { method: "POST", body: row, auth: true, headers: { Prefer: "return=representation" } });
+    async add(row, table = "galerie") {
+      const r = await req("/rest/v1/" + table, { method: "POST", body: row, auth: true, headers: { Prefer: "return=representation" } });
       return r && r[0];
     },
-    async update(id, fields) {
-      await req("/rest/v1/galerie?id=eq." + id, { method: "PATCH", body: fields, auth: true });
+    async update(id, fields, table = "galerie") {
+      await req("/rest/v1/" + table + "?id=eq." + id, { method: "PATCH", body: fields, auth: true });
     },
-    async remove(row) {
-      await req("/rest/v1/galerie?id=eq." + row.id, { method: "DELETE", auth: true });
-      if (row.pfad) {
-        try { await req("/storage/v1/object/" + BUCKET + "/" + row.pfad, { method: "DELETE", auth: true }); } catch (e) { /* Datei evtl. schon weg */ }
+    async remove(row, table = "galerie") {
+      await req("/rest/v1/" + table + "?id=eq." + row.id, { method: "DELETE", auth: true });
+      for (const p of [row.pfad, row.vorher_pfad, row.nachher_pfad].filter(Boolean)) {
+        try { await req("/storage/v1/object/" + BUCKET + "/" + p, { method: "DELETE", auth: true }); } catch (e) { /* Datei evtl. schon weg */ }
       }
     },
+    src(pfad, url) { return pfad ? this.publicUrl(pfad) : url; },
     async upload(pfad, blob) {
       await req("/storage/v1/object/" + BUCKET + "/" + pfad, { method: "POST", body: blob, raw: true, auth: true,
         headers: { "Content-Type": blob.type || "image/jpeg", "x-upsert": "false", "cache-control": "max-age=31536000" } });

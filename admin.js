@@ -59,7 +59,7 @@
     }
     $("who").textContent = SB.session.email || "";
     go("vDash");
-    await load();
+    await Promise.all([load(), loadVN()]);
   }
 
   // ---------- Formulare ----------
@@ -220,6 +220,104 @@
       busy(b, false);
       await load();
     }
+  });
+
+  // ---------- Tabs ----------
+  document.querySelectorAll("[data-tab]").forEach((t) => t.addEventListener("click", () => {
+    document.querySelectorAll("[data-tab]").forEach((x) => {
+      const on = x === t;
+      x.classList.toggle("active", on); x.setAttribute("aria-selected", on ? "true" : "false");
+      $(x.dataset.tab).hidden = !on;
+    });
+    msg("");
+  }));
+
+  // ---------- Vorher / Nachher ----------
+  let vn = [];
+  const T = "vorher_nachher";
+
+  async function loadVN() {
+    try { vn = await SB.list(T); } catch (err) { return msg(deutsch(err), "err"); }
+    renderVN();
+  }
+
+  function renderVN() {
+    const list = $("vnList");
+    list.innerHTML = "";
+    $("vnCount").textContent = "(" + vn.length + ")";
+    vn.forEach((r, i) => {
+      const li = document.createElement("li");
+      li.className = "admin-item vn-item";
+      const pics = document.createElement("div");
+      pics.className = "vn-thumbs";
+      [[r.vorher_pfad, r.vorher_url, "Vorher"], [r.nachher_pfad, r.nachher_url, "Nachher"]].forEach(([p, u, l]) => {
+        const f = document.createElement("figure");
+        const im = document.createElement("img"); im.src = SB.src(p, u); im.alt = l; im.loading = "lazy";
+        const c = document.createElement("figcaption"); c.textContent = l;
+        f.append(im, c); pics.appendChild(f);
+      });
+      const fields = document.createElement("div");
+      fields.className = "admin-fields one";
+      const t = document.createElement("input");
+      t.type = "text"; t.value = r.text || ""; t.maxLength = 120; t.placeholder = "Beschreibung"; t.setAttribute("aria-label", "Beschreibung");
+      t.addEventListener("change", async () => {
+        try { await SB.update(r.id, { text: t.value.trim() }, T); r.text = t.value.trim(); msg("Gespeichert."); }
+        catch (err) { msg(deutsch(err), "err"); }
+      });
+      fields.appendChild(t);
+      const tools = document.createElement("div");
+      tools.className = "admin-tools";
+      const del = tbtn("Löschen", "Paar löschen", false, async () => {
+        if (!confirm("Dieses Vorher/Nachher-Paar wirklich löschen?")) return;
+        try { await SB.remove(r, T); vn.splice(i, 1); renderVN(); msg("Paar gelöscht."); }
+        catch (err) { msg(deutsch(err), "err"); }
+      });
+      del.classList.add("danger");
+      tools.append(tbtn("↑", "Nach vorne", i === 0, () => moveVN(i, -1)), tbtn("↓", "Nach hinten", i === vn.length - 1, () => moveVN(i, 1)), del);
+      li.append(pics, fields, tools);
+      list.appendChild(li);
+    });
+  }
+
+  async function moveVN(i, dir) {
+    const j = i + dir;
+    if (j < 0 || j >= vn.length) return;
+    [vn[i], vn[j]] = [vn[j], vn[i]];
+    renderVN();
+    try {
+      const jobs = [];
+      vn.forEach((r, k) => { if (r.sort !== k + 1) { r.sort = k + 1; jobs.push(SB.update(r.id, { sort: k + 1 }, T)); } });
+      await Promise.all(jobs);
+    } catch (err) { msg(deutsch(err), "err"); await loadVN(); }
+  }
+
+  // Vorschau der beiden gewählten Bilder
+  function preview() {
+    const b = $("vnBefore").files[0], a = $("vnAfter").files[0];
+    $("vnPreview").hidden = !(b || a);
+    if (b) $("vnPrevB").src = URL.createObjectURL(b);
+    if (a) $("vnPrevA").src = URL.createObjectURL(a);
+  }
+  $("vnBefore").addEventListener("change", preview);
+  $("vnAfter").addEventListener("change", preview);
+
+  $("fVN").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fb = $("vnBefore").files[0], fa = $("vnAfter").files[0];
+    if (!fb || !fa) return msg("Bitte ein Vorher- UND ein Nachher-Bild auswählen.", "err");
+    const b = $("vnBtn");
+    busy(b, true, "Lade hoch …");
+    const base = "vorher-nachher/" + new Date().toISOString().slice(0, 10) + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+    try {
+      const [bb, ab] = await Promise.all([shrink(fb), shrink(fa)]);
+      await SB.upload(base + "-vorher.jpg", bb);
+      await SB.upload(base + "-nachher.jpg", ab);
+      const top = vn.length ? Math.min(...vn.map((r) => r.sort)) - 1 : 1;
+      await SB.add({ vorher_pfad: base + "-vorher.jpg", nachher_pfad: base + "-nachher.jpg", text: $("vnText").value.trim(), sort: top }, T);
+      $("fVN").reset(); $("vnPreview").hidden = true;
+      msg("Paar hochgeladen – es ist jetzt auf der Startseite.");
+    } catch (err) { msg(deutsch(err), "err"); }
+    finally { busy(b, false); await loadVN(); }
   });
 
   start();

@@ -70,5 +70,31 @@ insert into public.galerie (url, text, kategorie, sort) values
   ('assets/img/salon-lounge.jpg?v=2', 'Wartebereich mit Tee & Kaffee', 'Salon', 7),
   ('assets/img/aussen.jpg?v=2', 'Ladenfront – Sudetenstr. 69', 'Salon', 8);
 
+-- 4b) Vorher/Nachher-Paare (Startseite)
+create table if not exists public.vorher_nachher (
+  id bigint generated always as identity primary key,
+  vorher_pfad text, vorher_url text,
+  nachher_pfad text, nachher_url text,
+  text text not null default '',
+  sort integer not null default 0,
+  created_at timestamptz not null default now(),
+  constraint vorher_quelle check (vorher_pfad is not null or vorher_url is not null),
+  constraint nachher_quelle check (nachher_pfad is not null or nachher_url is not null)
+);
+alter table public.vorher_nachher enable row level security;
+create policy "VN öffentlich lesbar" on public.vorher_nachher
+  for select to anon, authenticated using (true);
+create policy "VN Admins fügen hinzu" on public.vorher_nachher
+  for insert to authenticated with check ((select public.is_admin()));
+create policy "VN Admins ändern" on public.vorher_nachher
+  for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+create policy "VN Admins löschen" on public.vorher_nachher
+  for delete to authenticated using ((select public.is_admin()));
+
+insert into public.vorher_nachher (vorher_url, nachher_url, text, sort) values
+  ('assets/img/vorher-1.jpg?v=2', 'assets/img/nachher-1.jpg?v=2', 'Von orange-stichig zu natürlichem Braun – in einer Sitzung', 1),
+  ('assets/img/vorher-2.jpg?v=2', 'assets/img/nachher-2.jpg?v=2', 'Dunkel zu warmem Braun-Gold', 2),
+  ('assets/img/vorher-3.jpg?v=2', 'assets/img/nachher-3.jpg?v=2', 'Blond zu kühlem Silber', 3);
+
 -- 5) Admin-E-Mail eintragen (anpassen!):
 -- insert into public.admins (email) values ('evren@beispiel.de');

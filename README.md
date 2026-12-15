@@ -33,7 +33,7 @@ Neues Bild: Datei nach `assets/galerie/` legen und in `assets/galerie/bilder.js`
 Kategorien = Filter-Buttons (Damen, Herren, Farbe, Salon). Geht auch direkt im GitHub-Webinterface (Datei hochladen + bilder.js bearbeiten).
 
 ## Galerie-Verwaltung (admin.html, Supabase)
-- Login, Passwort vergessen, Bilder hochladen/sortieren/löschen unter `/admin.html`.
+- Login, Passwort vergessen, Galerie-Bilder und Vorher/Nachher-Paare hochladen/sortieren/löschen unter `/admin.html`.
 - Einrichtung: `supabase/setup.sql` im SQL-Editor ausführen, Admin-E-Mail in `public.admins` eintragen,
   Benutzer unter Authentication → Users → Add user (Passwort setzen, Auto Confirm).
 - Authentication → URL Configuration: Site URL + Redirect URL `https://jg139725.github.io/sr-boss-hair/admin.html`.

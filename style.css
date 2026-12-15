@@ -233,3 +233,16 @@ address { font-style: normal; font-size: 1.1rem; margin: 1rem 0 1.2rem; line-hei
 .hero-photo { opacity: .22; }
 .ba-img { background-size: cover !important; background-repeat: no-repeat !important; background-position: center 30% !important; }
 .hero-logo { width: min(280px, 72vw); }
+
+/* ---------- Team-Seite ---------- */
+.subnav { display: flex; gap: .6rem; }
+.team-title { font-size: clamp(2rem, 4.5vw, 3rem); margin: 0 0 1.2rem; }
+.team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.member { text-align: center; }
+.member .photo { margin-bottom: 1.3rem; }
+.member h2 { font-size: 1.5rem; margin: 0 0 .3rem; }
+.member-role { color: var(--gold); font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; margin: 0 0 .4rem; }
+.member-text { color: var(--muted); margin: 0; }
+@media (max-width: 860px) { .team-grid { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; } }
+@media (max-width: 520px) { .subnav .btn-ghost { display: none; } }
+.team-links { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.6rem; }

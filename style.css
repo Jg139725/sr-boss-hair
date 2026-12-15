@@ -211,7 +211,7 @@ address { font-style: normal; font-size: 1.1rem; margin: 1rem 0 1.2rem; line-hei
 
 /* ---------- Echte Fotos (aus Instagram) ---------- */
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.hero-photo { position: absolute; inset: 0; background: url("assets/img/salon-innen.jpg") center 30% / cover; opacity: .28; filter: saturate(.9); -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, #000 30%, transparent 85%); mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, #000 30%, transparent 85%); }
+.hero-photo { position: absolute; inset: 0; background: url("assets/img/salon-innen.jpg?v=2") center 30% / cover; opacity: .28; filter: saturate(.9); -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, #000 30%, transparent 85%); mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, #000 30%, transparent 85%); }
 .hero-logo { width: min(340px, 78vw); height: auto; mix-blend-mode: lighten; filter: drop-shadow(0 0 40px rgba(212,178,106,.18)); margin-bottom: .5rem; }
 .hero-claim { font-family: var(--serif); font-size: clamp(1.6rem, 4.5vw, 2.6rem); margin: .5rem 0 0; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .signoff { font-family: var(--serif); font-style: italic; color: var(--gold) !important; font-size: 1.15rem; margin-top: 1.5rem; }

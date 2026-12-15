@@ -90,7 +90,7 @@ window.SB = (() => {
     publicUrl(pfad) { return C.url + "/storage/v1/object/public/" + BUCKET + "/" + pfad.split("/").map(encodeURIComponent).join("/"); },
     imageSrc(b) { return b.pfad ? this.publicUrl(b.pfad) : b.url; },
     async list(table = "galerie") {
-      const cols = table === "galerie" ? "id,pfad,url,text,kategorie,sort" : "id,vorher_pfad,vorher_url,nachher_pfad,nachher_url,text,sort";
+      const cols = table === "galerie" ? "id,pfad,url,text,kategorie,sort" : "id,vorher_pfad,vorher_url,nachher_pfad,nachher_url,text,sort,ort,kategorie";
       return await req("/rest/v1/" + table + "?select=" + cols + "&order=sort.asc,id.desc");
     },
     async add(row, table = "galerie") {

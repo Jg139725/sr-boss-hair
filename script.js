@@ -94,6 +94,7 @@ $$(".ba").forEach(initBA);
   let rows;
   try { rows = await SB.list("vorher_nachher"); } catch (e) { return; }
   if (!Array.isArray(rows)) return;
+  rows = rows.filter((r) => (r.ort || "beide") !== "galerie");
   const sec = $("#vorher-nachher");
   if (!rows.length) {
     sec.hidden = true;

@@ -76,6 +76,8 @@ create table if not exists public.vorher_nachher (
   vorher_pfad text, vorher_url text,
   nachher_pfad text, nachher_url text,
   text text not null default '',
+  ort text not null default 'beide' check (ort in ('start','galerie','beide')),
+  kategorie text not null default 'Farbe',
   sort integer not null default 0,
   created_at timestamptz not null default now(),
   constraint vorher_quelle check (vorher_pfad is not null or vorher_url is not null),

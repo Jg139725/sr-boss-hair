@@ -6,7 +6,7 @@
   <title>Galerie verwalten – SR.BOSS Hair Artist</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261215j">
+  <link rel="stylesheet" href="style.css?v=20261215k">
 </head>
 <body class="subpage admin">
 <header class="nav scrolled">
@@ -106,17 +106,27 @@
           </div>
           <div class="vn-preview" id="vnPreview" hidden><img id="vnPrevB" alt="Vorschau vorher"><img id="vnPrevA" alt="Vorschau nachher"></div>
           <div class="field"><label for="vnText">Beschreibung</label><input id="vnText" type="text" maxlength="120" placeholder="z. B. Von Dunkelbraun zu Karamell-Balayage"></div>
+          <div class="field-row">
+            <div class="field"><label for="vnOrt">Anzeigen auf</label>
+              <select id="vnOrt">
+                <option value="beide">Startseite + Galerie</option>
+                <option value="start">nur Startseite</option>
+                <option value="galerie">nur Galerie</option>
+              </select>
+            </div>
+            <div class="field"><label for="vnCat">Kategorie (Galerie-Filter)</label><select id="vnCat"></select></div>
+          </div>
           <button class="btn btn-gold" type="submit" id="vnBtn">Paar hochladen</button>
-          <p class="admin-hint">Tipp: Beide Fotos möglichst im gleichen Ausschnitt und Hochformat aufnehmen – dann wirkt der Schieberegler am besten. Neue Paare erscheinen auf der Startseite ganz vorne.</p>
+          <p class="admin-hint">Tipp: Beide Fotos möglichst im gleichen Ausschnitt und Hochformat aufnehmen – dann wirkt der Schieberegler am besten. Neue Paare erscheinen ganz vorne – überall mit Schieberegler.</p>
         </form>
-        <h2 class="admin-listhead">Paare auf der Startseite <span id="vnCount"></span></h2>
+        <h2 class="admin-listhead">Vorher/Nachher-Paare <span id="vnCount"></span></h2>
         <ul class="admin-list" id="vnList"></ul>
       </div>
     </section>
   </div>
 </main>
 
-<script src="assets/sb.js?v=3"></script>
-<script src="admin.js?v=2"></script>
+<script src="assets/sb.js?v=4"></script>
+<script src="admin.js?v=4"></script>
 </body>
 </html>

@@ -235,9 +235,11 @@
   // ---------- Vorher / Nachher ----------
   let vn = [];
   const T = "vorher_nachher";
+  const ORTE = [["beide", "Startseite + Galerie"], ["start", "nur Startseite"], ["galerie", "nur Galerie"]];
 
   async function loadVN() {
     try { vn = await SB.list(T); } catch (err) { return msg(deutsch(err), "err"); }
+    catOptions($("vnCat"), $("vnCat").value || "Farbe");
     renderVN();
   }
 
@@ -257,14 +259,21 @@
         f.append(im, c); pics.appendChild(f);
       });
       const fields = document.createElement("div");
-      fields.className = "admin-fields one";
+      fields.className = "admin-fields vn-fields";
+      const saveVN = async (f, v) => {
+        try { await SB.update(r.id, { [f]: v }, T); r[f] = v; msg("Gespeichert."); }
+        catch (err) { msg(deutsch(err), "err"); }
+      };
       const t = document.createElement("input");
       t.type = "text"; t.value = r.text || ""; t.maxLength = 120; t.placeholder = "Beschreibung"; t.setAttribute("aria-label", "Beschreibung");
-      t.addEventListener("change", async () => {
-        try { await SB.update(r.id, { text: t.value.trim() }, T); r.text = t.value.trim(); msg("Gespeichert."); }
-        catch (err) { msg(deutsch(err), "err"); }
-      });
-      fields.appendChild(t);
+      t.addEventListener("change", () => saveVN("text", t.value.trim()));
+      const o = document.createElement("select"); o.setAttribute("aria-label", "Anzeigen auf");
+      ORTE.forEach(([v, l]) => { const op = document.createElement("option"); op.value = v; op.textContent = l; if ((r.ort || "beide") === v) op.selected = true; o.appendChild(op); });
+      o.addEventListener("change", () => saveVN("ort", o.value));
+      const k = document.createElement("select"); k.setAttribute("aria-label", "Kategorie");
+      catOptions(k, r.kategorie || "Farbe");
+      k.addEventListener("change", () => saveVN("kategorie", k.value));
+      fields.append(t, o, k);
       const tools = document.createElement("div");
       tools.className = "admin-tools";
       const del = tbtn("Löschen", "Paar löschen", false, async () => {
@@ -313,9 +322,10 @@
       await SB.upload(base + "-vorher.jpg", bb);
       await SB.upload(base + "-nachher.jpg", ab);
       const top = vn.length ? Math.min(...vn.map((r) => r.sort)) - 1 : 1;
-      await SB.add({ vorher_pfad: base + "-vorher.jpg", nachher_pfad: base + "-nachher.jpg", text: $("vnText").value.trim(), sort: top }, T);
+      await SB.add({ vorher_pfad: base + "-vorher.jpg", nachher_pfad: base + "-nachher.jpg", text: $("vnText").value.trim(), ort: $("vnOrt").value, kategorie: $("vnCat").value, sort: top }, T);
+      const wo = { beide: "auf der Startseite und in der Galerie", start: "auf der Startseite", galerie: "in der Galerie" }[$("vnOrt").value];
       $("fVN").reset(); $("vnPreview").hidden = true;
-      msg("Paar hochgeladen – es ist jetzt auf der Startseite.");
+      msg("Paar hochgeladen – es ist jetzt " + wo + ".");
     } catch (err) { msg(deutsch(err), "err"); }
     finally { busy(b, false); await loadVN(); }
   });

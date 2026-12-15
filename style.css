@@ -320,3 +320,8 @@ address { font-style: normal; font-size: 1.1rem; margin: 1rem 0 1.2rem; line-hei
 .walkin-note strong { color: var(--gold); }
 .walkin-note.left { text-align: left; border-radius: 12px; margin: 1.4rem 0 0; }
 @media (max-width: 480px) { .walkin { letter-spacing: .1em; font-size: .75rem; } .walkin-note { border-radius: 14px; } }
+
+/* Vorher/Nachher in der Galerie + Verwaltung */
+.m-ba .ba { border: 0; border-radius: 0; }
+.vn-fields { grid-template-columns: 1fr 170px 130px; }
+@media (max-width: 900px) { .vn-fields { grid-template-columns: 1fr 1fr; } .vn-fields input { grid-column: 1 / -1; } }

@@ -325,3 +325,10 @@ address { font-style: normal; font-size: 1.1rem; margin: 1rem 0 1.2rem; line-hei
 .m-ba .ba { border: 0; border-radius: 0; }
 .vn-fields { grid-template-columns: 1fr 170px 130px; }
 @media (max-width: 900px) { .vn-fields { grid-template-columns: 1fr 1fr; } .vn-fields input { grid-column: 1 / -1; } }
+
+/* Terminanfrage über Instagram */
+.form-done { margin-top: 1.2rem; padding: 1.2rem; border: 1px solid rgba(214,186,120,.4); border-radius: 12px; background: rgba(212,178,106,.07); }
+.form-done p { margin: 0 0 .8rem; color: var(--muted); }
+.form-done .form-done-title { color: var(--gold); font-weight: 600; font-size: 1.05rem; }
+.form-done textarea { width: 100%; font: inherit; font-size: .9rem; color: var(--text); background: var(--bg); border: 1px solid rgba(214,186,120,.25); border-radius: 10px; padding: .7rem .8rem; resize: vertical; color-scheme: dark; }
+.form-done-actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .8rem; }

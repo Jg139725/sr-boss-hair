@@ -9,7 +9,7 @@
   <!-- ENTWURF: noindex entfernen, sobald Impressum vollständig ist und die Seite live gehen soll -->
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261215k">
+  <link rel="stylesheet" href="style.css?v=20261215l">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -185,7 +185,7 @@
         <p class="eyebrow">Termin</p>
         <h2>Termin anfragen</h2>
         <div class="ornament" aria-hidden="true"><span></span>✦<span></span></div>
-        <p class="section-sub">Für Damen: Formular ausfüllen – Ihre Anfrage öffnet sich als WhatsApp-Nachricht. Oder einfach anrufen: <a href="tel:+4983417150061">08341 7150061</a></p>
+        <p class="section-sub">Für Damen: Formular ausfüllen und die Anfrage per Instagram-Nachricht an uns senden. Oder einfach anrufen: <a href="tel:+4983417150061">08341 7150061</a></p>
         <p class="walkin-note"><strong>Herren brauchen keinen Termin</strong> – einfach während der Öffnungszeiten vorbeikommen.</p>
       </header>
       <form class="form reveal" id="bookingForm" novalidate>
@@ -221,7 +221,16 @@
           <textarea id="f-note" name="note" rows="3" placeholder="z. B. Haarlänge, Wunschfarbe …"></textarea>
         </div>
         <p class="form-error" id="formError" role="alert" hidden></p>
-        <button class="btn btn-gold btn-block" type="submit">Per WhatsApp anfragen</button>
+        <button class="btn btn-gold btn-block" type="submit">Per Instagram anfragen</button>
+        <div class="form-done" id="formDone" hidden>
+          <p class="form-done-title">✓ Ihre Nachricht ist kopiert</p>
+          <p>Instagram öffnet sich mit dem Chat von <strong>@sr.boss.hair.artist</strong>. Fügen Sie die Nachricht dort einfach ein (gedrückt halten → „Einfügen“) und senden Sie sie ab.</p>
+          <textarea id="formMsg" rows="6" readonly aria-label="Ihre Nachricht"></textarea>
+          <div class="form-done-actions">
+            <button type="button" class="btn btn-ghost btn-small" id="copyAgain">Nachricht erneut kopieren</button>
+            <a class="btn btn-gold btn-small" id="openInsta" href="https://ig.me/m/sr.boss.hair.artist" target="_blank" rel="noopener">Instagram öffnen →</a>
+          </div>
+        </div>
         <p class="fineprint">Ihre Angaben werden nicht auf dieser Website gespeichert. Der Termin ist erst nach unserer Bestätigung fix.</p>
       </form>
     </div>
@@ -274,6 +283,6 @@
 <a href="#termin" class="fab btn btn-gold">Termin</a>
 
 <script src="assets/sb.js?v=4"></script>
-<script src="script.js?v=20261215c"></script>
+<script src="script.js?v=20261215d"></script>
 </body>
 </html>

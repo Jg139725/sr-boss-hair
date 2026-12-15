@@ -9,7 +9,6 @@ Vorschau: https://jg139725.github.io/sr-boss-hair/ – solange Entwurf: `noindex
 
 ## Noch offen (vom Kunden)
 - E-Mail und Eintragung Handwerksrolle → `impressum.html` (Inhaberin + Steuernummer eingetragen)
-- WhatsApp-Nummer für Terminanfragen → `script.js` → `WHATSAPP_NUMBER` (leer = Hinweis „bitte anrufen“)
 - Logo als Originaldatei (Startbereich nutzt `assets/img/logo.jpg`, aus Instagram ausgeschnitten; Nav/Favicon: eigenes SVG `assets/logo.svg`)
 - Fotos in voller Auflösung (aktuell aus Instagram-Posts, nur ca. 200–600 px) + Einverständnis der abgebildeten Personen (Team-Foto, Herren-Foto)
 - Klären, ob `salon-innen.jpg` (aus Post vom 19.11.) der echte Salon oder eine Visualisierung ist

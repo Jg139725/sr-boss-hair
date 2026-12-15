@@ -16,9 +16,8 @@ const OPENING_HOURS = {
 /* Letzter buchbarer Termin = Schließzeit minus diese Minuten. */
 const LAST_SLOT_BEFORE_CLOSE = 30;
 const SLOT_STEP = 30;
-/* PLATZHALTER: WhatsApp-Nummer des Salons (internationales Format ohne + und 0, z. B. "4917612345678").
-   Leer = beim Absenden Hinweis zum Anrufen. */
-const WHATSAPP_NUMBER = "";
+/* Terminanfragen laufen über Instagram-Direktnachricht. */
+const INSTAGRAM_DM = "https://ig.me/m/sr.boss.hair.artist";
 const PHONE = "08341 7150061";
 
 const DAY_NAMES = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
@@ -213,13 +212,26 @@ form.addEventListener("submit", (e) => {
     data.note.trim() ? `Anmerkung: ${data.note.trim()}` : "",
   ].filter((l, i) => l || i === 1).join("\n");
 
-  if (!WHATSAPP_NUMBER) {
-    errEl.textContent = `Online-Anfragen sind bald möglich – bitte rufen Sie uns bis dahin an: ${PHONE}`;
-    errEl.hidden = false;
-    return;
-  }
   errEl.hidden = true;
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  // Instagram kann keinen Text vorausfüllen: Nachricht kopieren, dann Chat öffnen
+  $("#formMsg").value = msg;
+  copyMsg(msg);
+  $("#formDone").hidden = false;
+  window.open(INSTAGRAM_DM, "_blank", "noopener");
+  $("#formDone").scrollIntoView({ block: "nearest", behavior: "smooth" });
 });
+
+function copyMsg(text) {
+  const done = () => { $("#copyAgain").textContent = "✓ Kopiert"; setTimeout(() => { $("#copyAgain").textContent = "Nachricht erneut kopieren"; }, 2500); };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done, () => fallbackCopy());
+  } else fallbackCopy();
+  function fallbackCopy() {
+    const ta = $("#formMsg");
+    ta.focus(); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { /* Text steht markiert im Feld */ }
+  }
+}
+$("#copyAgain").addEventListener("click", () => copyMsg($("#formMsg").value));
 
 $("#year").textContent = new Date().getFullYear();

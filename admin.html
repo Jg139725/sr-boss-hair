@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galerie verwalten – SR.BOSS Hair Artist</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=20261215h">
+</head>
+<body class="subpage admin">
+<header class="nav scrolled">
+  <a href="index.html" class="brand" aria-label="SR.BOSS – zur Startseite"><img src="assets/logo.svg" alt="" width="34" height="34"><span class="brand-text">SR.BOSS<small>Hair Artist</small></span></a>
+  <div class="subnav">
+    <a href="galerie.html" class="btn btn-small btn-ghost" target="_blank" rel="noopener">Galerie ansehen ↗</a>
+    <button class="btn btn-small btn-ghost" id="logoutBtn" hidden>Abmelden</button>
+  </div>
+</header>
+
+<main class="section">
+  <div class="container">
+    <p class="admin-msg" id="msg" role="status" hidden></p>
+
+    <!-- Nicht eingerichtet -->
+    <section class="admin-box" id="vSetup" hidden>
+      <h1>Noch nicht eingerichtet</h1>
+      <p>Die Verbindung zu Supabase fehlt noch (assets/sb.js).</p>
+    </section>
+
+    <!-- Anmelden -->
+    <section class="admin-box" id="vLogin" hidden>
+      <p class="eyebrow">Verwaltung</p>
+      <h1>Anmelden</h1>
+      <form id="fLogin" novalidate>
+        <div class="field"><label for="lEmail">E-Mail</label><input id="lEmail" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="lPass">Passwort</label><input id="lPass" type="password" autocomplete="current-password" required></div>
+        <button class="btn btn-gold btn-block" type="submit">Anmelden</button>
+      </form>
+      <p class="admin-alt"><button class="linklike" id="toForgot" type="button">Passwort vergessen?</button></p>
+    </section>
+
+    <!-- Passwort vergessen -->
+    <section class="admin-box" id="vForgot" hidden>
+      <p class="eyebrow">Verwaltung</p>
+      <h1>Passwort vergessen</h1>
+      <p>Geben Sie Ihre E-Mail-Adresse ein. Sie bekommen einen Link, mit dem Sie ein neues Passwort festlegen.</p>
+      <form id="fForgot" novalidate>
+        <div class="field"><label for="fEmail">E-Mail</label><input id="fEmail" type="email" autocomplete="username" required></div>
+        <button class="btn btn-gold btn-block" type="submit">Link senden</button>
+      </form>
+      <p class="admin-alt"><button class="linklike" data-go="vLogin" type="button">← Zurück zum Anmelden</button></p>
+    </section>
+
+    <!-- Neues Passwort -->
+    <section class="admin-box" id="vNewPass" hidden>
+      <p class="eyebrow">Verwaltung</p>
+      <h1>Neues Passwort</h1>
+      <form id="fNewPass" novalidate>
+        <div class="field"><label for="nPass">Neues Passwort (mind. 8 Zeichen)</label><input id="nPass" type="password" autocomplete="new-password" minlength="8" required></div>
+        <div class="field"><label for="nPass2">Passwort wiederholen</label><input id="nPass2" type="password" autocomplete="new-password" minlength="8" required></div>
+        <button class="btn btn-gold btn-block" type="submit">Passwort speichern</button>
+      </form>
+      <p class="admin-alt" id="newPassBack" hidden><button class="linklike" data-go="vDash" type="button">← Abbrechen</button></p>
+    </section>
+
+    <!-- Verwaltung -->
+    <section id="vDash" hidden>
+      <div class="admin-head">
+        <div>
+          <p class="eyebrow">Verwaltung</p>
+          <h1>Galerie</h1>
+          <p class="admin-who">Angemeldet als <strong id="who"></strong> · <button class="linklike" id="toChangePass" type="button">Passwort ändern</button></p>
+        </div>
+      </div>
+
+      <form class="admin-box admin-upload" id="fUpload" novalidate>
+        <h2>Neue Bilder hochladen</h2>
+        <div class="field">
+          <label for="uFiles">Bilder auswählen</label>
+          <input id="uFiles" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/*" multiple required>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="uText">Beschreibung</label><input id="uText" type="text" maxlength="120" placeholder="z. B. Balayage in Karamell"></div>
+          <div class="field"><label for="uCat">Kategorie</label><select id="uCat"></select></div>
+        </div>
+        <button class="btn btn-gold" type="submit" id="uBtn">Hochladen</button>
+        <p class="admin-hint">Bilder werden automatisch verkleinert (max. 1600 px). Neue Bilder erscheinen in der Galerie ganz oben.</p>
+      </form>
+
+      <h2 class="admin-listhead">Bilder in der Galerie <span id="count"></span></h2>
+      <ul class="admin-list" id="list"></ul>
+    </section>
+  </div>
+</main>
+
+<script src="assets/sb.js?v=1"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>

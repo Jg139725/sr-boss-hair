@@ -1,7 +1,14 @@
-// Galerie: baut die Bilder aus assets/galerie/bilder.js, mit Filter und Großansicht
-(() => {
+// Galerie: lädt die Bilder aus Supabase (Verwaltung über admin.html).
+// Ist Supabase nicht eingerichtet oder nicht erreichbar, wird assets/galerie/bilder.js verwendet.
+(async () => {
   const BASE = "assets/galerie/";
-  const items = (window.GALERIE || []).filter((b) => b && b.datei);
+  let items = (window.GALERIE || []).filter((b) => b && b.datei).map((b) => ({ ...b, src: BASE + b.datei }));
+  if (window.SB && SB.ready()) {
+    try {
+      const rows = await SB.list();
+      if (Array.isArray(rows)) items = rows.map((r) => ({ text: r.text, kategorie: r.kategorie, src: SB.imageSrc(r) }));
+    } catch (e) { /* Rückfall auf bilder.js */ }
+  }
   const grid = document.getElementById("galerie");
   const filters = document.getElementById("filters");
   const lb = document.getElementById("lightbox");
@@ -10,7 +17,7 @@
   let visible = items;
   let current = 0;
 
-  const src = (b) => BASE + b.datei;
+  const src = (b) => b.src;
 
   // Filter-Buttons
   const cats = ["Alle", ...new Set(items.map((b) => b.kategorie).filter(Boolean))];

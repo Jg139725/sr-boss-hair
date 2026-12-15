@@ -8,8 +8,7 @@ Vorschau: https://jg139725.github.io/sr-boss-hair/ – solange Entwurf: `noindex
 - Sudetenstr. 69, 87600 Kaufbeuren · Tel. 08341 7150061 · Mo–Sa 09–18 Uhr · Damen & Herren · Lisap Milano
 
 ## Noch offen (vom Kunden)
-- Vollständiger Name Inhaber, E-Mail, Steuernummer/USt-ID, Handwerksrolle → `impressum.html`, `datenschutz.html`
-- Preise → `index.html`, Abschnitt `#preise` (`<dd class="price">`)
+- E-Mail und Eintragung Handwerksrolle → `impressum.html` (Inhaberin + Steuernummer eingetragen)
 - WhatsApp-Nummer für Terminanfragen → `script.js` → `WHATSAPP_NUMBER` (leer = Hinweis „bitte anrufen“)
 - Logo als Originaldatei (Startbereich nutzt `assets/img/logo.jpg`, aus Instagram ausgeschnitten; Nav/Favicon: eigenes SVG `assets/logo.svg`)
 - Fotos in voller Auflösung (aktuell aus Instagram-Posts, nur ca. 200–600 px) + Einverständnis der abgebildeten Personen (Team-Foto, Herren-Foto)

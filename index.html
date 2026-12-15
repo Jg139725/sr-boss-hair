@@ -9,7 +9,7 @@
   <!-- ENTWURF: noindex entfernen, sobald Impressum vollständig ist und die Seite live gehen soll -->
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261215l">
+  <link rel="stylesheet" href="style.css?v=20261215m">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -223,13 +223,17 @@
         <p class="form-error" id="formError" role="alert" hidden></p>
         <button class="btn btn-gold btn-block" type="submit">Per Instagram anfragen</button>
         <div class="form-done" id="formDone" hidden>
-          <p class="form-done-title">✓ Ihre Nachricht ist kopiert</p>
-          <p>Instagram öffnet sich mit dem Chat von <strong>@sr.boss.hair.artist</strong>. Fügen Sie die Nachricht dort einfach ein (gedrückt halten → „Einfügen“) und senden Sie sie ab.</p>
+          <p class="form-done-title">Fast geschafft – noch 2 Schritte:</p>
+          <ol class="form-steps">
+            <li>Auf <strong>„Text kopieren &amp; Instagram öffnen“</strong> tippen.</li>
+            <li>Im Instagram-Chat ins Nachrichtenfeld tippen, <strong>gedrückt halten → „Einfügen“</strong> und absenden.</li>
+          </ol>
           <textarea id="formMsg" rows="6" readonly aria-label="Ihre Nachricht"></textarea>
           <div class="form-done-actions">
-            <button type="button" class="btn btn-ghost btn-small" id="copyAgain">Nachricht erneut kopieren</button>
-            <a class="btn btn-gold btn-small" id="openInsta" href="https://ig.me/m/sr.boss.hair.artist" target="_blank" rel="noopener">Instagram öffnen →</a>
+            <a class="btn btn-gold btn-block" id="openInsta" href="https://ig.me/m/sr.boss.hair.artist" target="_blank" rel="noopener">Text kopieren &amp; Instagram öffnen →</a>
+            <button type="button" class="linklike" id="copyAgain">Nur Text kopieren</button>
           </div>
+          <p class="form-copied" id="copyState" role="status" hidden>✓ Text kopiert</p>
         </div>
         <p class="fineprint">Ihre Angaben werden nicht auf dieser Website gespeichert. Der Termin ist erst nach unserer Bestätigung fix.</p>
       </form>
@@ -283,6 +287,6 @@
 <a href="#termin" class="fab btn btn-gold">Termin</a>
 
 <script src="assets/sb.js?v=4"></script>
-<script src="script.js?v=20261215d"></script>
+<script src="script.js?v=20261215e"></script>
 </body>
 </html>

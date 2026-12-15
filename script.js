@@ -16,8 +16,7 @@ const OPENING_HOURS = {
 /* Letzter buchbarer Termin = Schließzeit minus diese Minuten. */
 const LAST_SLOT_BEFORE_CLOSE = 30;
 const SLOT_STEP = 30;
-/* Terminanfragen laufen über Instagram-Direktnachricht. */
-const INSTAGRAM_DM = "https://ig.me/m/sr.boss.hair.artist";
+/* Terminanfragen laufen über Instagram-Direktnachricht (Link steht in index.html bei #openInsta). */
 const PHONE = "08341 7150061";
 
 const DAY_NAMES = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
@@ -213,25 +212,31 @@ form.addEventListener("submit", (e) => {
   ].filter((l, i) => l || i === 1).join("\n");
 
   errEl.hidden = true;
-  // Instagram kann keinen Text vorausfüllen: Nachricht kopieren, dann Chat öffnen
+  // Instagram kann keinen Text vorausfüllen: erst Nachricht zeigen, dann per Tipp kopieren + Chat öffnen
   $("#formMsg").value = msg;
-  copyMsg(msg);
+  $("#copyState").hidden = true;
   $("#formDone").hidden = false;
-  window.open(INSTAGRAM_DM, "_blank", "noopener");
-  $("#formDone").scrollIntoView({ block: "nearest", behavior: "smooth" });
+  $("#formDone").scrollIntoView({ block: "center", behavior: "smooth" });
 });
 
+// Kopieren muss direkt im Tipp passieren (sonst blockieren iPhone/Android die Zwischenablage)
 function copyMsg(text) {
-  const done = () => { $("#copyAgain").textContent = "✓ Kopiert"; setTimeout(() => { $("#copyAgain").textContent = "Nachricht erneut kopieren"; }, 2500); };
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(text).then(done, () => fallbackCopy());
-  } else fallbackCopy();
-  function fallbackCopy() {
-    const ta = $("#formMsg");
-    ta.focus(); ta.select();
-    try { document.execCommand("copy"); done(); } catch (e) { /* Text steht markiert im Feld */ }
-  }
+  let ok = false;
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("aria-hidden", "true");
+  ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.setSelectionRange(0, text.length);
+  try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+  ta.remove();
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).catch(() => {});
+  $("#copyState").hidden = false;
+  $("#copyState").textContent = ok || navigator.clipboard ? "✓ Text kopiert – jetzt in Instagram einfügen" : "Bitte den Text oben markieren und kopieren";
+  return ok;
 }
+$("#openInsta").addEventListener("click", () => copyMsg($("#formMsg").value)); // Link öffnet danach Instagram
 $("#copyAgain").addEventListener("click", () => copyMsg($("#formMsg").value));
 
 $("#year").textContent = new Date().getFullYear();

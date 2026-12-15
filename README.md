@@ -26,3 +26,8 @@ In `index.html` (`#hoursList`) **und** `script.js` (`OPENING_HOURS`).
 
 ## Updates & Browser-Cache
 Nach Änderungen an CSS/JS die Versionsnummer `?v=…` in allen HTML-Dateien erhöhen.
+
+## Galerie (galerie.html)
+Neues Bild: Datei nach `assets/galerie/` legen und in `assets/galerie/bilder.js` eine Zeile oben ergänzen:
+`{ datei: "name.jpg", text: "Beschreibung", kategorie: "Damen" },`
+Kategorien = Filter-Buttons (Damen, Herren, Farbe, Salon). Geht auch direkt im GitHub-Webinterface (Datei hochladen + bilder.js bearbeiten).

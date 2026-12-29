@@ -3,18 +3,24 @@
 (async () => {
   const BASE = "assets/galerie/";
   let items = (window.GALERIE || []).filter((b) => b && b.datei).map((b) => ({ ...b, src: BASE + b.datei }));
-  let pairs = [];
+  let pairs = (window.GALERIE_PAARE || []).map((p) => ({ ba: true, text: p.text, kategorie: p.kategorie, before: BASE + p.vorher, after: BASE + p.nachher }));
   if (window.SB && SB.ready()) {
     try {
       const [rows, vn] = await Promise.all([SB.list(), SB.list("vorher_nachher").catch(() => [])]);
-      if (Array.isArray(rows)) items = rows.map((r) => ({ text: r.text, kategorie: r.kategorie, src: SB.imageSrc(r) }));
-      if (Array.isArray(vn)) pairs = vn.filter((r) => (r.ort || "beide") !== "start").map((r) => ({
+      if (Array.isArray(rows)) items = rows.filter((r) => r.sichtbar !== false).map((r) => ({ text: r.text, kategorie: r.kategorie, src: SB.imageSrc(r) }));
+      if (Array.isArray(vn)) pairs = vn.filter((r) => r.sichtbar !== false && (r.ort || "beide") !== "start").map((r) => ({
         ba: true, text: r.text, kategorie: r.kategorie || "Farbe",
         before: SB.src(r.vorher_pfad, r.vorher_url), after: SB.src(r.nachher_pfad, r.nachher_url) }));
     } catch (e) { /* Rückfall auf bilder.js */ }
   }
-  // Paare stehen vorne, danach die Einzelbilder
-  items = [...pairs, ...items];
+  // Gemischt anzeigen: nach je zwei Paaren ein Einzelbild
+  const singles = items, mixed = [];
+  for (let p = 0, e = 0; p < pairs.length || e < singles.length;) {
+    mixed.push(...pairs.slice(p, p + 2)); p += 2;
+    if (e < singles.length) mixed.push(singles[e++]);
+  }
+  items = mixed;
+  const STEP = 24; // so viele Bilder auf einmal, Rest über "Mehr anzeigen"
   const BA_FILTER = "Vorher / Nachher";
   const grid = document.getElementById("galerie");
   const filters = document.getElementById("filters");
@@ -27,7 +33,7 @@
   const src = (b) => b.src;
 
   // Filter-Buttons
-  const cats = ["Alle", ...(pairs.length ? [BA_FILTER] : []), ...new Set(items.map((b) => b.kategorie).filter(Boolean))];
+  const cats = ["Alle", ...(pairs.length ? [BA_FILTER] : []), ...[...new Set(items.map((b) => b.kategorie).filter(Boolean))].sort((a, b) => a.localeCompare(b, "de"))];
   cats.forEach((c, i) => {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -44,6 +50,11 @@
   });
   if (cats.length < 3) filters.hidden = true;
 
+  // Paare erst laden, wenn sie in die Nähe des Bildschirms kommen
+  const seen = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { seen.unobserve(e.target); e.target._load(); }
+  }), { rootMargin: "600px" }) : null;
+
   function baItem(b) {
     const fig = document.createElement("figure");
     fig.className = "m-item m-ba";
@@ -56,8 +67,11 @@
     range.setAttribute("aria-label", "Vorher-Nachher-Vergleich: " + (b.text || "Ergebnis"));
     const set = () => ba.style.setProperty("--pos", range.value + "%");
     range.addEventListener("input", set); set();
-    ba.querySelector(".ba-before").style.backgroundImage = 'url("' + b.before + '")';
-    ba.querySelector(".ba-after").style.backgroundImage = 'url("' + b.after + '")';
+    const load = () => {
+      ba.querySelector(".ba-before").style.backgroundImage = 'url("' + b.before + '")';
+      ba.querySelector(".ba-after").style.backgroundImage = 'url("' + b.after + '")';
+    };
+    if (seen) { ba._load = load; seen.observe(ba); } else load();
     fig.appendChild(ba);
     if (b.text) { const cap = document.createElement("figcaption"); cap.textContent = b.text; fig.appendChild(cap); }
     return fig;
@@ -66,8 +80,17 @@
   function render(list) {
     visible = list.filter((b) => !b.ba); // Großansicht nur für Einzelbilder
     grid.innerHTML = "";
-    list.filter((b) => b.ba).forEach((b) => grid.appendChild(baItem(b)));
-    visible.forEach((b, i) => {
+    more.onclick = () => add(list);
+    shown = 0;
+    add(list);
+  }
+
+  const more = document.getElementById("more");
+  let shown = 0;
+  function add(list) {
+    list.slice(shown, shown + STEP).forEach((b) => {
+      if (b.ba) return grid.appendChild(baItem(b));
+      const i = visible.indexOf(b);
       const fig = document.createElement("figure");
       fig.className = "m-item";
       const btn = document.createElement("button");
@@ -88,6 +111,9 @@
       }
       grid.appendChild(fig);
     });
+    shown = Math.min(shown + STEP, list.length);
+    more.hidden = shown >= list.length;
+    more.textContent = "Mehr anzeigen (" + (list.length - shown) + ")";
   }
 
   function show(i) {

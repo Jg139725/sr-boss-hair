@@ -10,7 +10,7 @@ Vorschau: https://jg139725.github.io/sr-boss-hair/ – solange Entwurf: `noindex
 ## Noch offen (vom Kunden)
 - E-Mail und Eintragung Handwerksrolle → `impressum.html` (Inhaberin + Steuernummer eingetragen)
 - Logo als Originaldatei (Startbereich nutzt `assets/img/logo.jpg`, aus Instagram ausgeschnitten; Nav/Favicon: eigenes SVG `assets/logo.svg`)
-- Fotos in voller Auflösung (aktuell aus Instagram-Posts, nur ca. 200–600 px) + Einverständnis der abgebildeten Personen (Team-Foto, Herren-Foto)
+- Fotos in voller Auflösung (aktuell aus Instagram-Posts) + Einverständnis der abgebildeten Personen (Team-Foto, Herren-Foto)
 - Klären, ob `salon-innen.jpg` (aus Post vom 19.11.) der echte Salon oder eine Visualisierung ist
 
 ## Fotos (Stand: aus den Instagram-Posts des Salons, Dez. 2026)
@@ -36,4 +36,5 @@ Kategorien = Filter-Buttons (Damen, Herren, Farbe, Salon). Geht auch direkt im G
   Benutzer unter Authentication → Users → Add user (Passwort setzen, Auto Confirm).
 - Authentication → URL Configuration: Site URL + Redirect URL `https://jg139725.github.io/sr-boss-hair/admin.html`.
 - Project URL + Publishable Key in `assets/sb.js` eintragen.
+- Automatischer Instagram-Abgleich mit Bilderkennung: siehe `supabase/INSTAGRAM.md`.
 - Ohne Supabase nutzt die Galerie `assets/galerie/bilder.js` als Rückfall.

@@ -116,7 +116,7 @@
   }
 
   async function load() {
-    try { rows = await SB.list(); } catch (err) { return msg(deutsch(err), "err"); }
+    try { rows = await SB.list("galerie", true); } catch (err) { return msg(deutsch(err), "err"); }
     catOptions($("uCat"), $("uCat").value || KATEGORIEN[0]);
     render();
   }
@@ -154,7 +154,7 @@
         catch (err) { msg(deutsch(err), "err"); }
       });
       del.classList.add("danger");
-      tools.append(up, down, del);
+      tools.append(...freigabe(r, "galerie", li, render), up, down, del);
       li.append(img, fields, tools);
       list.appendChild(li);
     });
@@ -165,6 +165,35 @@
     b.addEventListener("click", fn);
     return b;
   }
+
+  // Bilder, bei denen die Erkennung unsicher war, erscheinen erst nach Freigabe
+  function freigabe(r, table, li, redraw) {
+    if (r.sichtbar !== false) return [];
+    li.classList.add("wartet");
+    const b = tbtn("Freigeben", "Bild freigeben und anzeigen", false, async () => {
+      try { await SB.update(r.id, { sichtbar: true }, table); r.sichtbar = true; redraw(); msg("Freigegeben – das Bild ist jetzt sichtbar."); }
+      catch (err) { msg(deutsch(err), "err"); }
+    });
+    b.classList.add("ok");
+    return [b];
+  }
+
+  $("syncBtn").addEventListener("click", async () => {
+    const b = $("syncBtn");
+    busy(b, true, "Prüfe Instagram …");
+    try {
+      const r = await SB.syncInstagram();
+      const t = [r.paare && r.paare + " Vorher/Nachher-Paar(e)", r.bilder && r.bilder + " Einzelbild(er)"].filter(Boolean).join(" und ");
+      msg((t ? "Neu übernommen: " + t + "." : "Keine neuen Bilder übernommen.") +
+        (r.wartet ? " " + r.wartet + " davon warten auf Ihre Freigabe." : "") +
+        (r.uebersprungen ? " " + r.uebersprungen + " übersprungen (Werbung/Text)." : "") +
+        (r.offen ? " " + r.offen + " weitere folgen beim nächsten Abgleich." : "") +
+        (r.fehler ? " " + r.fehler + " mit Fehler, neuer Versuch folgt." : ""), r.fehler ? "err" : "ok");
+      await Promise.all([load(), loadVN()]);
+    } catch (err) {
+      msg(err.status === 404 ? "Der Instagram-Abgleich ist noch nicht eingerichtet." : deutsch(err), "err");
+    } finally { busy(b, false); }
+  });
 
   async function move(i, dir) {
     const j = i + dir;
@@ -238,7 +267,7 @@
   const ORTE = [["beide", "Startseite + Galerie"], ["start", "nur Startseite"], ["galerie", "nur Galerie"]];
 
   async function loadVN() {
-    try { vn = await SB.list(T); } catch (err) { return msg(deutsch(err), "err"); }
+    try { vn = await SB.list(T, true); } catch (err) { return msg(deutsch(err), "err"); }
     catOptions($("vnCat"), $("vnCat").value || "Farbe");
     renderVN();
   }
@@ -282,7 +311,7 @@
         catch (err) { msg(deutsch(err), "err"); }
       });
       del.classList.add("danger");
-      tools.append(tbtn("↑", "Nach vorne", i === 0, () => moveVN(i, -1)), tbtn("↓", "Nach hinten", i === vn.length - 1, () => moveVN(i, 1)), del);
+      tools.append(...freigabe(r, T, li, renderVN), tbtn("↑", "Nach vorne", i === 0, () => moveVN(i, -1)), tbtn("↓", "Nach hinten", i === vn.length - 1, () => moveVN(i, 1)), del);
       li.append(pics, fields, tools);
       list.appendChild(li);
     });

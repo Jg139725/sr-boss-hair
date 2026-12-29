@@ -89,9 +89,9 @@ window.SB = (() => {
     // --- Galerie ---
     publicUrl(pfad) { return C.url + "/storage/v1/object/public/" + BUCKET + "/" + pfad.split("/").map(encodeURIComponent).join("/"); },
     imageSrc(b) { return b.pfad ? this.publicUrl(b.pfad) : b.url; },
-    async list(table = "galerie") {
-      const cols = table === "galerie" ? "id,pfad,url,text,kategorie,sort" : "id,vorher_pfad,vorher_url,nachher_pfad,nachher_url,text,sort,ort,kategorie";
-      return await req("/rest/v1/" + table + "?select=" + cols + "&order=sort.asc,id.desc");
+    async list(table = "galerie", auth = false) {
+      // Mit Anmeldung kommen auch Bilder, die noch auf Freigabe warten
+      return await req("/rest/v1/" + table + "?select=*&order=sort.asc,id.desc", { auth });
     },
     async add(row, table = "galerie") {
       const r = await req("/rest/v1/" + table, { method: "POST", body: row, auth: true, headers: { Prefer: "return=representation" } });
@@ -106,6 +106,8 @@ window.SB = (() => {
         try { await req("/storage/v1/object/" + BUCKET + "/" + p, { method: "DELETE", auth: true }); } catch (e) { /* Datei evtl. schon weg */ }
       }
     },
+    // Instagram-Abgleich sofort starten (Server-Funktion "insta-sync")
+    async syncInstagram() { return await req("/functions/v1/insta-sync", { method: "POST", body: {}, auth: true }); },
     src(pfad, url) { return pfad ? this.publicUrl(pfad) : url; },
     async upload(pfad, blob) {
       await req("/storage/v1/object/" + BUCKET + "/" + pfad, { method: "POST", body: blob, raw: true, auth: true,

@@ -337,3 +337,10 @@ address { font-style: normal; font-size: 1.1rem; margin: 1rem 0 1.2rem; line-hei
 .form-steps li { margin: .35rem 0; }
 .form-done-actions { flex-direction: column; align-items: center; }
 .form-copied { margin: .8rem 0 0 !important; text-align: center; color: #9fd8a9 !important; font-weight: 600; }
+
+/* Instagram-Abgleich */
+.insta-sync { display: flex; gap: .8rem 1rem; align-items: center; flex-wrap: wrap; margin: 0 0 1rem; }
+.insta-sync .admin-hint { margin: 0; flex: 1 1 260px; }
+.admin-item.wartet { border-color: var(--gold); }
+.tbtn.ok { background: var(--gold-grad); color: #1a1408; }
+#more { margin: 2rem 0 0; }

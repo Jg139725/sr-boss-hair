@@ -10,10 +10,16 @@ const IG = "https://graph.instagram.com";
 const URL_ = Deno.env.get("SUPABASE_URL")!;
 const PRO_LAUF = 1; // Bildbearbeitung braucht Rechenzeit (Grenze: 2 s je Aufruf)
 const MAX_VERSUCHE = 3;
-const CORS = {
-  "Access-Control-Allow-Origin": "https://jg139725.github.io",
-  "Access-Control-Allow-Headers": "authorization, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
+// Erlaubte Absender für den Knopf in admin.html. Eigene Domain als Secret WEBSITE_URL eintragen.
+const SEITEN = ["https://jg139725.github.io", (Deno.env.get("WEBSITE_URL") ?? "").replace(/\/+$/, "")].filter(Boolean);
+const cors = (req: Request) => {
+  const von = req.headers.get("origin") ?? "";
+  return {
+    "Access-Control-Allow-Origin": SEITEN.includes(von) ? von : SEITEN[0],
+    "Access-Control-Allow-Headers": "authorization, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin",
+  };
 };
 
 type Medium = { media_type: string; media_url?: string };
@@ -130,8 +136,8 @@ export async function abgleich(db: SupabaseClient, ki: Anthropic) {
 
 if (import.meta.main) {
   Deno.serve(async (req) => {
-    const antwort = (d: unknown, status = 200) => Response.json(d, { status, headers: CORS });
-    if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
+    const antwort = (d: unknown, status = 200) => Response.json(d, { status, headers: cors(req) });
+    if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
     if (req.method !== "POST") return antwort({ message: "Nur POST" }, 405);
     const db = createClient(URL_, geheim("SUPABASE_SECRET_KEYS", "SUPABASE_SERVICE_ROLE_KEY"));
     if (!await darf(req, db)) return antwort({ message: "Keine Berechtigung" }, 401);

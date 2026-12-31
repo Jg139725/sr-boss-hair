@@ -25,4 +25,4 @@ Pro Aufruf wird ein Bild verarbeitet, bei Fehlern gibt es bis zu drei Versuche. 
    Vorher/Nachher) werden sie an Anthropic (USA) übermittelt und dort automatisiert ausgewertet. Eine Identifizierung
    von Personen findet nicht statt.“
 
-Zieht die Website auf eine eigene Domain um: Adresse in `insta-sync/index.ts` (`CORS`) anpassen.
+Zieht die Website auf eine eigene Domain um: zusätzlich das Secret `WEBSITE_URL` eintragen, z. B. `https://www.beispiel.de`.

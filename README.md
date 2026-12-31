@@ -4,6 +4,8 @@ Statische One-Page-Website: `index.html`, `style.css`, `script.js` + `impressum.
 **Status: Entwurf** (Dez. 2026), Infos aus dem Instagram-Profil @sr.boss.hair.artist.
 Vorschau: https://jg139725.github.io/sr-boss-hair/ – solange Entwurf: `noindex` in `index.html` (vor dem Livegang entfernen).
 
+**Livegang:** Checkliste in `LIVEGANG.md`, Upload-Paket mit `python3 paket.py`.
+
 ## Bekannt
 - Sudetenstr. 69, 87600 Kaufbeuren · Tel. 08341 7150061 · Mo–Sa 09–18 Uhr · Damen & Herren · Lisap Milano
 

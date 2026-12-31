@@ -1,5 +1,16 @@
 # Livegang – Checkliste
 
+## Aktueller Weg: GitHub Pages mit srboss-hair.de (Domain und Mail bei IONOS)
+In `livegang.json` steht `"hosting": "github"`. Dafür gelten nur diese Schritte, das Hochladen in Abschnitt 4 entfällt:
+1. [ ] IONOS: Domain und „Mail Basic 1“ bestellen, Postfach `info@srboss-hair.de` anlegen
+2. [ ] IONOS → Domains → DNS: vier A-Records für `@` auf 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153;
+       CNAME für `www` auf `jg139725.github.io`. Einen vorhandenen A- oder AAAA-Eintrag von IONOS für `@` ersetzen. **MX-Einträge nicht ändern**
+3. [ ] `./github-live.sh` prüft, ob alles bereit ist. `./github-live.sh --ja` schaltet live
+4. [ ] https einschalten, sobald das Zertifikat da ist (Befehl zeigt das Skript an)
+5. [ ] Supabase umstellen (Abschnitt 5) und testen (Abschnitt 6)
+
+Für normalen Webspace: `"hosting": ""` setzen und den folgenden Weg nehmen.
+
 ## 1. Paket bauen – nur die Domain ist nötig
 `Livegang.command` doppelklicken und die Domain eingeben (oder `python3 paket.py www.beispiel.de`).
 Danach liegt die fertige Website in `upload/` und als `sr-boss-hair-LIVE.zip` daneben.

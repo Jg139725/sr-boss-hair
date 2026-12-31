@@ -22,6 +22,7 @@ if not re.fullmatch(r"([a-z0-9-]+\.)+[a-z]{2,}", domain):
 live = bool(domain)
 email = wert("email") or (f"info@{domain.removeprefix('www.')}" if live else "")
 if email and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email): sys.exit(f"Die E-Mail-Adresse „{email}“ ist ungültig.")
+github = wert("hosting") == "github"
 hoster = wert("hoster") or "einem externen Webhosting-Anbieter"
 
 
@@ -34,7 +35,10 @@ if ZIEL.exists(): shutil.rmtree(ZIEL)
 ZIEL.mkdir()
 for d in DATEIEN: shutil.copy2(HIER / d, ZIEL / d)
 shutil.copytree(HIER / "assets", ZIEL / "assets", ignore=shutil.ignore_patterns(".DS_Store"))
-shutil.copy2(HIER / ".htaccess.vorlage", ZIEL / ".htaccess")
+if github:  # GitHub Pages: eigene Domain über CNAME, https und 404 kommen von GitHub
+    (ZIEL / ".nojekyll").write_text("")
+    if live: (ZIEL / "CNAME").write_text(domain + "\n")
+else: shutil.copy2(HIER / ".htaccess.vorlage", ZIEL / ".htaccess")
 
 hinweise = []
 for name in SEITEN:
@@ -47,8 +51,8 @@ for name in SEITEN:
         if wert("handwerksrolle"):
             t = ersetze(t, "<br>Berufsrechtliche", "<br>Eintragung in der Handwerksrolle: " + html.escape(wert("handwerksrolle")) + "<br>Berufsrechtliche", name)
     if name == "datenschutz.html":
-        if live or wert("hoster"):
-            t, n = re.subn(r"Diese Website wird bei GitHub Pages \(.*?\) gehostet\.", lambda _: f"Diese Website wird bei {html.escape(hoster)} gehostet.", t)
+        if (live or wert("hoster")) and not github:
+            t, n = re.subn(r"Diese Website wird bei GitHub Pages \(.*?\) gehostet\.(?: Dabei können Daten in die USA übertragen werden\.)?", lambda _: f"Diese Website wird bei {html.escape(hoster)} gehostet.", t)
             if n != 1: sys.exit("datenschutz.html: Hosting-Absatz nicht gefunden")
         if email:
             t = ersetze(t, "Telefon 08341 7150061</p>", f"Telefon 08341 7150061, E-Mail {html.escape(email)}</p>", name)
@@ -118,7 +122,7 @@ with zipfile.ZipFile(zipname, "w", zipfile.ZIP_DEFLATED) as z:
 print(f"{zipname.name}: {zipname.stat().st_size / 1e6:.1f} MB, {len(zipfile.ZipFile(zipname).namelist())} Dateien")
 for h in hinweise: print("Hinweis:", h)
 if live:
-    print(f"""LIVE-Paket für https://{domain} fertig. Inhalt von upload/ auf den Webspace laden.
+    print(f"""LIVE-Paket für https://{domain} fertig. {'Live schalten: ./github-live.sh' if github else 'Inhalt von upload/ auf den Webspace laden.'}
 Im Impressum steht: {email}  (dieses Postfach muss es geben und es muss gelesen werden!)
 In Supabase eintragen: Site URL und Redirect URL  https://{domain}/admin.html""")
 else: print("Nur VORSCHAU (für Google gesperrt). Für das LIVE-Paket:  python3 paket.py www.beispiel.de")

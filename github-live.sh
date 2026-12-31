@@ -24,9 +24,12 @@ git --work-tree=upload add -A -f .
 TREE=$(git write-tree); rm -f "$GIT_INDEX_FILE"; unset GIT_INDEX_FILE
 ALT=$(git ls-remote origin refs/heads/gh-pages | cut -f1)
 [ -z "$ALT" ] || git fetch -q origin gh-pages
-COMMIT=$(git commit-tree "$TREE" ${ALT:+-p "$ALT"} -m "Website $DOMAIN veröffentlicht")
+# Auf main aufbauen: die Bilder liegen dort schon und müssen nicht noch einmal übertragen werden
+git fetch -q origin main
+COMMIT=$(git commit-tree "$TREE" ${ALT:+-p "$ALT"} -p origin/main -m "Website $DOMAIN veröffentlicht")
 git push -q origin "$COMMIT:refs/heads/gh-pages"
 [ -z "${NUR_TEST:-}" ] || { echo "Test: Zweig gh-pages erstellt"; exit 0; }
 gh api -X PUT "repos/$REPO/pages" -f cname="$DOMAIN" -f "source[branch]=gh-pages" -f "source[path]=/"
+gh api -X POST "repos/$REPO/pages/builds" -q .status   # Veröffentlichung sicher anstoßen
 echo "Live geschaltet: http://$DOMAIN  – https einschalten, sobald GitHub das Zertifikat erstellt hat:"
 echo "gh api -X PUT repos/$REPO/pages -F https_enforced=true"

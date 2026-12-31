@@ -11,7 +11,7 @@ Neue Bilder von @sr.boss.hair.artist kommen automatisch in die Galerie. Stündli
 Pro Aufruf wird ein Bild verarbeitet, bei Fehlern gibt es bis zu drei Versuche. Protokoll: Tabelle `insta_log`.
 
 ## Einrichten
-1. SQL-Editor: `instagram.sql` ausführen (trägt auch die 73 vorhandenen Einträge ein).
+1. SQL-Editor: `instagram.sql` ausführen (trägt auch die 74 vorhandenen Einträge ein).
 2. Instagram-Konto des Salons auf **Business** oder **Creator** umstellen. Auf developers.facebook.com eine App vom Typ
    Business anlegen → Instagram → API setup with Instagram business login → **Generate token** (Anmeldung durch den Salon).
    Der Token gilt 60 Tage und wird von der Funktion wöchentlich verlängert.

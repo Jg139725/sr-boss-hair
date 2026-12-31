@@ -24,6 +24,7 @@ window.GALERIE = [
   { datei: "insta/DHj6_bhNOWV.jpg", text: "Texturierter Schnitt mit Übergang", kategorie: "Herren" },
   { datei: "insta/DHj6qtftNfD.jpg", text: "Fade mit Strähnen", kategorie: "Herren" },
   { datei: "insta/DHj6STTtOrC.jpg", text: "Seitenscheitel mit Fade und Bart", kategorie: "Herren" },
+  { datei: "insta/DHj57miNKeP.jpg", text: "High Fade mit Locken", kategorie: "Herren" },
   { datei: "insta/DHj5ZFltbJ2.jpg", text: "Low Taper Fade", kategorie: "Herren" },
   { datei: "insta/Cgsbk4hthuw.jpg", text: "Fade mit Rasurmuster und Bart", kategorie: "Herren" },
   { datei: "../img/herren.jpg?v=2", text: "Herrenbereich – Pflege bis ins Detail", kategorie: "Herren" },

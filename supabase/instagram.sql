@@ -119,8 +119,9 @@ insert into public.galerie (url, text, kategorie, sort, insta_id) values
   ('assets/galerie/insta/DHj6_bhNOWV.jpg', 'Texturierter Schnitt mit Übergang', 'Herren', 108, 'DHj6_bhNOWV'),
   ('assets/galerie/insta/DHj6qtftNfD.jpg', 'Fade mit Strähnen', 'Herren', 109, 'DHj6qtftNfD'),
   ('assets/galerie/insta/DHj6STTtOrC.jpg', 'Seitenscheitel mit Fade und Bart', 'Herren', 110, 'DHj6STTtOrC'),
-  ('assets/galerie/insta/DHj5ZFltbJ2.jpg', 'Low Taper Fade', 'Herren', 111, 'DHj5ZFltbJ2'),
-  ('assets/galerie/insta/Cgsbk4hthuw.jpg', 'Fade mit Rasurmuster und Bart', 'Herren', 112, 'Cgsbk4hthuw')
+  ('assets/galerie/insta/DHj57miNKeP.jpg', 'High Fade mit Locken', 'Herren', 111, 'DHj57miNKeP'),
+  ('assets/galerie/insta/DHj5ZFltbJ2.jpg', 'Low Taper Fade', 'Herren', 112, 'DHj5ZFltbJ2'),
+  ('assets/galerie/insta/Cgsbk4hthuw.jpg', 'Fade mit Rasurmuster und Bart', 'Herren', 113, 'Cgsbk4hthuw')
 on conflict (insta_id) do nothing;
 
 -- Alle bisherigen Beiträge gelten als erledigt

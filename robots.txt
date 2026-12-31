@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://srboss-hair.de/sitemap.xml

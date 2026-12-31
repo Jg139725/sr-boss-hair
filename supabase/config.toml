@@ -1,5 +1,0 @@
-project_id = "sbnlipedesqxpehxxxlq"
-
-# Die Funktion prüft selbst: Cron-Kennwort oder angemeldeter Admin
-[functions.insta-sync]
-verify_jwt = false

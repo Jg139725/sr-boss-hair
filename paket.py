@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Baut aus dem Projekt ein fertiges Upload-Paket:  python3 paket.py
+"""Baut aus dem Projekt ein fertiges Upload-Paket:  python3 paket.py www.beispiel.de
 
-Angaben kommen aus livegang.json. Fehlt etwas Wichtiges, entsteht ein VORSCHAU-Paket,
-das für Google gesperrt bleibt. Sind alle Angaben da, entsteht das LIVE-Paket.
+Nötig ist nur die Domain. Ohne E-Mail in livegang.json wird info@DOMAIN eingesetzt.
+Ohne Domain entsteht ein VORSCHAU-Paket, das für Google gesperrt bleibt.
 Ergebnis: Ordner upload/ und eine ZIP-Datei. Die Projektdateien bleiben unverändert.
 """
 import datetime, html, json, re, shutil, sys, zipfile
@@ -16,16 +16,13 @@ FUER_GOOGLE = ["index.html", "team.html", "galerie.html"]
 
 a = json.loads((HIER / "livegang.json").read_text(encoding="utf-8"))
 wert = lambda k: str(a.get(k) or "").strip()
-domain = re.sub(r"^https?://", "", wert("domain")).strip("/").lower()
-fehlt = []
+domain = re.sub(r"^https?://", "", (sys.argv[1] if len(sys.argv) > 1 else wert("domain")).strip().lower()).strip("/")
 if not re.fullmatch(r"([a-z0-9-]+\.)+[a-z]{2,}", domain):
     if domain: sys.exit(f"Die Domain „{domain}“ ist ungültig. Beispiel: www.beispiel.de")
-    fehlt.append("domain: Adresse der Website, z. B. www.beispiel.de")
-if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", wert("email")): fehlt.append("email: E-Mail-Adresse des Salons")
-if not wert("handwerksrolle"): fehlt.append("handwerksrolle: Angabe zur Eintragung")
-if not wert("hoster"): fehlt.append("hoster: Name und Anschrift des Webhosters")
-if a.get("datenschutz_geprueft") is not True: fehlt.append("datenschutz_geprueft: auf true setzen, wenn die Datenschutzerklärung geprüft ist")
-live = not fehlt
+live = bool(domain)
+email = wert("email") or (f"info@{domain.removeprefix('www.')}" if live else "")
+if email and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email): sys.exit(f"Die E-Mail-Adresse „{email}“ ist ungültig.")
+hoster = wert("hoster") or "einem externen Webhosting-Anbieter"
 
 
 def ersetze(text, alt, neu, datei):
@@ -44,17 +41,17 @@ for name in SEITEN:
     p = ZIEL / name
     t = p.read_text(encoding="utf-8")
     if name == "impressum.html":
-        if wert("email"):
-            m = html.escape(wert("email"))
+        if email:
+            m = html.escape(email)
             t = ersetze(t, "E-Mail: [folgt]", f'E-Mail: <a href="mailto:{m}">{m}</a>', name)
         if wert("handwerksrolle"):
-            t = ersetze(t, "Handwerksrolle: [folgt]", "Handwerksrolle: " + html.escape(wert("handwerksrolle")), name)
+            t = ersetze(t, "<br>Berufsrechtliche", "<br>Eintragung in der Handwerksrolle: " + html.escape(wert("handwerksrolle")) + "<br>Berufsrechtliche", name)
     if name == "datenschutz.html":
-        if wert("hoster"):
-            t, n = re.subn(r"Diese Website wird bei GitHub Pages \(.*?\) gehostet\.", lambda _: f"Diese Website wird bei {html.escape(wert('hoster'))} gehostet.", t)
+        if live or wert("hoster"):
+            t, n = re.subn(r"Diese Website wird bei GitHub Pages \(.*?\) gehostet\.", lambda _: f"Diese Website wird bei {html.escape(hoster)} gehostet.", t)
             if n != 1: sys.exit("datenschutz.html: Hosting-Absatz nicht gefunden")
-        if wert("email"):
-            t = ersetze(t, "Telefon 08341 7150061</p>", f"Telefon 08341 7150061, E-Mail {html.escape(wert('email'))}</p>", name)
+        if email:
+            t = ersetze(t, "Telefon 08341 7150061</p>", f"Telefon 08341 7150061, E-Mail {html.escape(email)}</p>", name)
     if name == "team.html":
         karten = re.findall(r'\s*<article class="member">.*?</article>', t, re.S)
         for k in karten:
@@ -120,5 +117,8 @@ with zipfile.ZipFile(zipname, "w", zipfile.ZIP_DEFLATED) as z:
         if f.is_file(): z.write(f, f.relative_to(ZIEL))
 print(f"{zipname.name}: {zipname.stat().st_size / 1e6:.1f} MB, {len(zipfile.ZipFile(zipname).namelist())} Dateien")
 for h in hinweise: print("Hinweis:", h)
-if live: print("LIVE-Paket fertig. Inhalt von upload/ auf den Webspace laden.")
-else: print("Nur VORSCHAU (für Google gesperrt). In livegang.json fehlt noch:\n  - " + "\n  - ".join(fehlt))
+if live:
+    print(f"""LIVE-Paket für https://{domain} fertig. Inhalt von upload/ auf den Webspace laden.
+Im Impressum steht: {email}  (dieses Postfach muss es geben und es muss gelesen werden!)
+In Supabase eintragen: Site URL und Redirect URL  https://{domain}/admin.html""")
+else: print("Nur VORSCHAU (für Google gesperrt). Für das LIVE-Paket:  python3 paket.py www.beispiel.de")

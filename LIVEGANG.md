@@ -1,35 +1,28 @@
 # Livegang – Checkliste
 
-## 1. Vom Salon besorgen
-- [ ] E-Mail-Adresse
-- [ ] Angabe zur Eintragung in der Handwerksrolle
-- [ ] USt-IdNr., falls vorhanden (Impressum; bisher steht dort die Steuernummer)
-- [ ] Einverständnis der abgebildeten Personen, am besten schriftlich. Beim zurückgehaltenen Kinderfoto: Eltern
-- [ ] Bestätigen: Ist `salon-innen.jpg` der echte Salon oder eine Visualisierung?
-- [ ] Bestätigen: Stimmt die Facebook-Adresse `facebook.com/sr.boss.hair.artist`?
-- [ ] Gewünschte Domain
-- [ ] Optional: Teamfotos und Namen, Logo als Originaldatei
+## 1. Paket bauen – nur die Domain ist nötig
+`Livegang.command` doppelklicken und die Domain eingeben (oder `python3 paket.py www.beispiel.de`).
+Danach liegt die fertige Website in `upload/` und als `sr-boss-hair-LIVE.zip` daneben.
 
-## 2. Rechtliches
-- [ ] Datenschutzerklärung prüfen lassen oder mit einem Generator (z. B. eRecht24) abgleichen
-- [ ] Verträge zur Auftragsverarbeitung abschließen: Webhoster und Supabase. Die Datenschutzerklärung sagt bereits, dass der mit Supabase besteht!
+Automatisch erledigt: Domain, E-Mail und Hosting-Text eintragen, Google-Sperre entfernen, leere Team-Karten ausblenden,
+Sitemap, robots.txt, Fehlerseite und https-Weiterleitung.
 
-## 3. Paket bauen
-1. Angaben in `livegang.json` eintragen, zum Beispiel:
-   ```json
-   {
-     "domain": "www.beispiel.de",
-     "email": "info@beispiel.de",
-     "handwerksrolle": "Handwerkskammer für Schwaben, Nr. …",
-     "hoster": "Name GmbH, Straße 1, 12345 Ort",
-     "datenschutz_geprueft": true
-   }
-   ```
-2. `python3 paket.py` ausführen.
-3. Fehlt noch etwas, entsteht nur `sr-boss-hair-VORSCHAU.zip` (für Google gesperrt). Sonst entsteht `sr-boss-hair-LIVE.zip`.
+- [ ] **Postfach `info@DOMAIN` beim Hoster anlegen.** Diese Adresse steht im Impressum und muss funktionieren.
+      Andere Adresse gewünscht? Vorher in `livegang.json` bei `email` eintragen.
 
-Das Skript trägt Impressum, Hoster und Domain ein, entfernt die Google-Sperre, blendet leere Team-Karten aus
-und ergänzt Sitemap, robots.txt, Fehlerseite und https-Weiterleitung. Die Projektdateien bleiben unverändert.
+Optional in `livegang.json`: `hoster` (Name und Anschrift, sonst steht allgemein „externer Webhosting-Anbieter“ da)
+und `handwerksrolle` (Eintragung, sonst fehlt die Zeile einfach).
+
+## 2. Vor dem Start klären
+- [ ] Verträge zur Auftragsverarbeitung mit Webhoster und Supabase abschließen
+- [ ] Impressum und Datenschutzerklärung einmal prüfen lassen (Texte sind nicht anwaltlich geprüft)
+- [ ] USt-IdNr. oder Wirtschafts-IdNr. vorhanden? Dann muss sie ins Impressum
+- [ ] Ist `salon-innen.jpg` der echte Salon? Stimmt die Facebook-Adresse `facebook.com/sr.boss.hair.artist`?
+- [ ] Einverständnis der abgebildeten Personen schriftlich, beim Minderjährigen von den Eltern
+
+## 3. Kann später kommen
+- [ ] Teamfotos und Namen, Logo als Originaldatei
+- [ ] Automatischer Instagram-Abgleich (`supabase/INSTAGRAM.md`)
 
 ## 4. Hochladen
 - [ ] SSL-Zertifikat beim Hoster aktivieren (**vorher**, sonst zeigt die https-Weiterleitung eine Warnung)
@@ -51,4 +44,4 @@ und ergänzt Sitemap, robots.txt, Fehlerseite und https-Weiterleitung. Die Proje
 
 ## Spätere Änderungen
 Bilder pflegt der Salon in der Verwaltung, dafür ist kein neuer Upload nötig. Bei Änderungen an Texten oder Design:
-Projektdateien ändern, `python3 paket.py` ausführen, Inhalt von `upload/` erneut hochladen.
+Projektdateien ändern, Paket mit der Domain neu bauen, Inhalt von `upload/` erneut hochladen.
